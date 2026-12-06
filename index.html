@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qabs</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Montserrat:wght@700&family=Cairo:wght@700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img class="mark" src="logo.svg" alt="">
+      <span class="wordmark" dir="ltr"><span class="wm-latin">QABS</span><span class="wm-arabic">قبص</span></span>
+      <h1 data-i18n="title"></h1>
+    </div>
+    <div class="header-right">
+      <span id="gateway-status" class="pill" data-i18n="gatewayWaiting"></span>
+      <button id="sound-btn" class="small" type="button" hidden></button>
+      <span id="user-email" class="user"></span>
+      <button id="logout-btn" class="small" type="button" data-i18n="signOut" hidden></button>
+      <button id="lang-btn" class="small" type="button"></button>
+    </div>
+  </header>
+
+  <section id="login" class="card login" hidden>
+    <div class="login-brand">
+      <img src="logo.svg" alt="">
+      <div class="wordmark big" dir="ltr"><span class="wm-latin">QABS</span><span class="wm-arabic">قبص</span></div>
+      <p class="tagline" data-i18n="tagline"></p>
+    </div>
+    <h2 data-i18n="loginTitle"></h2>
+    <form id="login-form">
+      <label><span data-i18n="email"></span><input id="email" type="email" required autocomplete="username"></label>
+      <label><span data-i18n="password"></span><input id="password" type="password" required autocomplete="current-password"></label>
+      <button type="submit" data-i18n="signIn"></button>
+      <p id="login-error" class="error" data-i18n="loginError" hidden></p>
+    </form>
+  </section>
+
+  <div id="offline-banner" hidden></div>
+  <div id="alert-banner" hidden></div>
+
+  <main id="dashboard" hidden>
+    <div id="map"></div>
+    <aside>
+      <section id="route-card" class="card route-card" hidden></section>
+      <div id="node-list"></div>
+      <section class="card">
+        <h2 data-i18n="log"></h2>
+        <ul id="alert-log"><li data-i18n="noAlert"></li></ul>
+      </section>
+    </aside>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

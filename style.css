@@ -1,0 +1,137 @@
+/* Couleurs et typographie du tableau de bord */
+:root {
+  --paper:   #f4f6f5;   /* fond (couleur "Mist" du logo) */
+  --brand:   #1f4d3a;   /* vert "Forest" du logo */
+  --surface: #ffffff;
+  --ink:     #10231e;   /* texte principal ("Ink" du logo) */
+  --muted:   #5e6b64;   /* texte secondaire */
+  --line:    #dce2dd;   /* bordures */
+  --forest:  #2f6b3a;   /* tout va bien */
+  --amber:   #a86400;   /* suspicion */
+  --ember:   #c8321f;   /* feu */
+  --route:   #1f5fa8;   /* itinéraire */
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.45 "IBM Plex Sans", system-ui, Arial, sans-serif; background: var(--paper); color: var(--ink); }
+[dir="rtl"] body { font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif; }
+[hidden] { display: none !important; }
+h1 { font-size: 19px; font-weight: 600; margin: 0; }
+h2 { font-size: 14px; font-weight: 600; margin: 0 0 8px; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--route); outline-offset: 2px; }
+
+/* En-tête */
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 20px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 12px; }
+.mark { height: 34px; width: auto; display: block; }
+h1 { font-size: 15px; font-weight: 500; color: var(--muted); padding-inline-start: 12px; border-inline-start: 1px solid var(--line); }
+
+/* Nom du projet, comme sur le logo : QABS | قبص */
+.wordmark { display: inline-flex; align-items: center; gap: 9px; color: var(--brand); line-height: 1; }
+.wm-latin { font: 700 20px "Montserrat", "IBM Plex Sans", sans-serif; letter-spacing: 0.08em; }
+.wm-arabic { font: 700 21px "Cairo", "IBM Plex Sans Arabic", sans-serif; padding-left: 9px; border-left: 1.5px solid #b9c4c0; }
+.wordmark.big .wm-latin { font-size: 30px; }
+.wordmark.big .wm-arabic { font-size: 31px; padding-left: 12px; }
+.login-brand { text-align: center; margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.login-brand img { height: 84px; display: block; margin: 0 auto 10px; }
+.login-brand .tagline { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+.header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.pill { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 999px; background: #eceeec; color: var(--muted); white-space: nowrap; }
+.pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.pill.ok { background: #e2efe3; color: var(--forest); }
+.pill.down { background: var(--ember); color: #fff; }
+button.small { font: inherit; font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+button.small:hover { background: #eceeec; }
+button.small.warn { border-color: var(--amber); background: #fbf0df; }
+.user { font-size: 13px; color: var(--muted); }
+
+/* Bandeau "passerelle hors ligne" */
+#offline-banner { margin: 12px 20px 0; padding: 12px 16px; border-radius: 10px; background: var(--ink); color: #fff; }
+#offline-banner strong { font-size: 16px; font-weight: 600; }
+#offline-banner p { margin: 4px 0 0; font-size: 13px; color: #c9d1cc; max-width: 80ch; }
+
+/* Bandeau d'alerte : c'est le seul élément qui crie */
+#alert-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 12px 20px 0; padding: 14px 18px; border-radius: 10px; }
+#alert-banner.fire { color: #fff; animation: blink 0.9s ease-in-out infinite alternate; }
+#alert-banner.suspicion { background: #fbf0df; border: 1px solid #e3a94f; color: #5c3700; }
+@keyframes blink { from { background: var(--ember); } to { background: #8f2213; } }
+@media (prefers-reduced-motion: reduce) { #alert-banner.fire { animation: none; background: var(--ember); } }
+.alert-title { font-size: 19px; font-weight: 700; }
+.alert-sub { font-size: 13px; margin-top: 3px; }
+.alert-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { font: inherit; font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 6px; border: 1px solid transparent; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn-ack { background: #fff; color: var(--ember); }
+.btn-maps { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.7); }
+#alert-banner.suspicion .btn-ack { background: var(--amber); color: #fff; }
+#alert-banner.suspicion .btn-maps { color: #5c3700; border-color: #e3a94f; }
+
+/* Carte + colonne */
+main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: 14px; padding: 12px 20px 20px; }
+#map { height: calc(100vh - 175px); min-height: 420px; border-radius: 10px; border: 1px solid var(--line); direction: ltr; }
+aside { display: flex; flex-direction: column; gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+
+/* Capteurs : une bande de couleur à gauche donne l'état d'un coup d'œil */
+#node-list { display: flex; flex-direction: column; gap: 8px; }
+.node { background: var(--surface); border: 1px solid var(--line); border-inline-start: 5px solid #b4b2a9; border-radius: 8px; padding: 10px 14px; }
+.node-head { display: flex; justify-content: space-between; align-items: baseline; }
+.node .state { font-weight: 600; font-size: 14px; }
+.node .name { font-size: 13px; color: var(--muted); }
+.node .meta { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 2px 22px; margin: 8px 0 0; }
+.node .meta dt { font-size: 11px; color: var(--muted); }
+.node .meta dd { margin: 0; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+[dir="rtl"] .node .meta dd { text-align: right; }
+.node .empty, .node .stale-note { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+.node.state-ok { border-inline-start-color: var(--forest); } .node.state-ok .state { color: var(--forest); }
+.node.state-suspicion { border-inline-start-color: #ef9f27; background: #fffaf2; } .node.state-suspicion .state { color: var(--amber); }
+.node.state-fire { border-color: #f0b5ab; border-inline-start-color: var(--ember); background: #fdf1ef; } .node.state-fire .state { color: var(--ember); }
+.node.state-offline .state { color: var(--muted); }
+.node.stale { opacity: 0.6; }
+
+/* Itinéraire */
+.route-card { border: 2px solid var(--route); }
+.route-card .name { font-size: 13px; color: var(--muted); }
+.route-card .km { font-size: 22px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.route-card .meta { font-size: 13px; color: var(--muted); }
+.route-card .btn { background: var(--route); color: #fff; margin-top: 10px; }
+
+/* Journal : l'heure dans une colonne, le reste à côté */
+#alert-log { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+#alert-log li { display: grid; grid-template-columns: 3.6em 1fr; gap: 10px; padding: 7px 0; border-top: 1px solid #eceeec; }
+#alert-log li:first-child { border-top: 0; }
+#alert-log li:only-child:not([class]) { display: block; color: var(--muted); }
+#alert-log time { font-weight: 600; font-variant-numeric: tabular-nums; }
+#alert-log .t-fire { color: var(--ember); }
+#alert-log .t-suspicion { color: var(--amber); }
+#alert-log .log-sub { font-size: 12px; color: var(--muted); }
+#alert-log .pending { color: var(--ember); font-weight: 500; }
+#alert-log .done { color: var(--forest); font-weight: 500; }
+
+/* Repères et légende de la carte */
+.pin { width: 26px; height: 26px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font: 600 11px "IBM Plex Sans", system-ui, sans-serif; color: #fff; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(28, 38, 33, 0.25); }
+.pin-center { background: var(--ink); }
+.pin-gateway { background: #534ab7; }
+.pin-gateway-down { background: #888780; border-color: var(--ember); }
+.legend { background: rgba(255, 255, 255, 0.94); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: 12px/1.9 "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif; color: var(--ink); }
+.legend div { display: flex; align-items: center; gap: 8px; }
+.lg-pin { width: 20px; height: 18px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 600; color: #fff; }
+.lg-dot { width: 12px; height: 12px; margin: 0 4px; border-radius: 50%; border: 2px solid; }
+.lg-line { width: 20px; height: 4px; border-radius: 2px; background: var(--route); }
+
+/* Connexion */
+.login { max-width: 360px; margin: 60px auto; padding: 22px; }
+.login label { display: block; font-size: 13px; margin-bottom: 12px; }
+.login input { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; font: inherit; border: 1px solid #c4ccc6; border-radius: 6px; }
+.login button { width: 100%; padding: 9px; font: inherit; font-weight: 600; color: #fff; background: var(--ink); border: 0; border-radius: 6px; cursor: pointer; }
+.error { color: var(--ember); font-size: 13px; margin: 10px 0 0; }
+
+/* Page de test simulate.html */
+.sim { display: flex; flex-direction: column; gap: 10px; max-width: 720px; margin: 0 auto; padding: 16px; }
+.sim button { font: inherit; font-size: 14px; padding: 8px 14px; margin: 4px 6px 4px 0; border-radius: 6px; border: 1px solid #c4ccc6; background: #fff; cursor: pointer; }
+.sim button:hover { background: #eceeec; }
+#sim-log { list-style: none; margin: 0; padding: 0; font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+@media (max-width: 800px) {
+  main { grid-template-columns: 1fr; }
+  #map { height: 55vh; }
+  header { flex-wrap: wrap; }
+}
